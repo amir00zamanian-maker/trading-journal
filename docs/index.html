@@ -1,1 +1,253 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>ژورنال ترید امیر | مدیریت حرفه‌ای معاملات</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:#090909;color:#f5f5f5;
+line-height:1.9;overflow-x:hidden
+}
+:root{--gold:#d6ad60;--muted:#aaa;--panel:#141414}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,90%);margin:auto}
+header{
+position:sticky;top:0;z-index:10;
+background:rgba(9,9,9,.92);
+backdrop-filter:blur(14px);
+border-bottom:1px solid #252525
+}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:21px;font-weight:bold;color:var(--gold)}
+.logo span{color:white}
+.navlinks{display:flex;gap:28px;color:#ccc;font-size:13px}
+.navlinks a:hover{color:var(--gold)}
+.hero{
+min-height:590px;display:flex;align-items:center;
+background:radial-gradient(ellipse at 75% 35%,#302313 0%,#111 35%,#090909 72%);
+border-bottom:1px solid #222
+}
+.hero-content{max-width:720px;padding:90px 0}
+.tag{
+display:inline-block;border:1px solid #66502d;
+color:var(--gold);padding:5px 15px;border-radius:30px;
+font-size:12px;margin-bottom:25px
+}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.5;margin-bottom:18px}
+h1 span{color:var(--gold)}
+.hero p{color:#bbb;font-size:16px;max-width:620px;margin-bottom:32px}
+.actions{display:flex;gap:13px;flex-wrap:wrap}
+.btn{
+padding:12px 25px;border-radius:8px;
+font-size:14px;font-weight:bold;display:inline-block;
+transition:.2s
+}
+.primary{background:var(--gold);color:#111}
+.primary:hover{background:#edca83;transform:translateY(-2px)}
+.secondary{border:1px solid #555;color:#eee}
+.secondary:hover{border-color:var(--gold);color:var(--gold)}
+section{padding:85px 0}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title h2{font-size:30px;margin-bottom:10px}
+.section-title h2 span{color:var(--gold)}
+.section-title p{color:var(--muted);font-size:14px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{
+background:linear-gradient(145deg,#191919,#101010);
+border:1px solid #292929;border-radius:14px;padding:27px;
+transition:.25s
+}
+.feature:hover{transform:translateY(-5px);border-color:#806536}
+.feature .icon{font-size:27px;color:var(--gold);margin-bottom:13px}
+.feature h3{font-size:17px;margin-bottom:9px}
+.feature p{font-size:13px;color:#aaa}
+.preview{background:#0e0e0e;border-top:1px solid #222;border-bottom:1px solid #222}
+.preview-box{
+max-width:850px;margin:auto;padding:30px;
+background:#151515;border:1px solid #343434;border-radius:15px;
+box-shadow:0 20px 70px #000
+}
+.preview-top{display:flex;justify-content:space-between;align-items:center;
+border-bottom:1px solid #333;padding-bottom:18px;margin-bottom:25px}
+.preview-top strong{color:var(--gold)}
+.preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#202020;padding:20px;border-radius:9px}
+.stat small{color:#999;font-size:12px}
+.stat b{display:block;font-size:23px;margin-top:8px;color:var(--gold)}
+.preview-note{color:#888;font-size:11px;margin-top:18px}
+.download{text-align:center}
+.download-card{
+max-width:720px;margin:auto;padding:45px 25px;
+border:1px solid #554326;border-radius:17px;
+background:radial-gradient(ellipse at top,#2b2113,#111 70%)
+}
+.download-card h2{font-size:30px;margin-bottom:12px}
+.download-card p{color:#bbb;font-size:14px;margin-bottom:25px}
+.download-card .btn{margin:5px}
+.steps{max-width:760px;margin:auto}
+.step{display:flex;gap:20px;margin:22px 0;align-items:flex-start}
+.number{
+min-width:38px;height:38px;border-radius:50%;
+background:#302516;color:var(--gold);
+display:grid;place-items:center;font-weight:bold
+}
+.step p{color:#aaa;font-size:14px}
+.step h3{font-size:16px;margin-bottom:5px}
+footer{border-top:1px solid #252525;padding:30px 0;color:#888;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer a{color:var(--gold)}
+@media(max-width:750px){
+.navlinks{gap:12px;font-size:11px}
+.logo{font-size:17px}
+.features{grid-template-columns:1fr}
+.hero{min-height:500px}
+.hero-content{padding:65px 0}
+.preview-grid{grid-template-columns:1fr}
+.stat{padding:13px}
+section{padding:65px 0}
+}
+@media(max-width:430px){
+nav{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0;gap:10px}
+.navlinks{width:100%;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<nav>
+<a class="logo" href="#">AMIR <span>JOURNAL</span></a>
+<div class="navlinks">
+<a href="#features">امکانات</a>
+<a href="#about">درباره برنامه</a>
+<a href="#download">دانلود</a>
+</div>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="about">
+<div class="container">
+<div class="hero-content">
+<div class="tag">ابزار مدیریت معاملات ترید</div>
+<h1>معاملاتت رو ثبت کن،<br><span>حرفه‌ای‌تر پیشرفت کن.</span></h1>
+<p>
+ژورنال ترید امیر؛ فضایی برای ثبت معاملات، بررسی ستاپ‌ها،
+مدیریت استاپ‌ها و نگهداری یادداشت‌های معاملاتی.
+عملکردت رو مستند کن و با دید دقیق‌تری پیش برو.
+</p>
+<div class="actions">
+<a class="btn primary" href="https://github.com/amir00zamanian-maker/trading-journal/releases/latest">دریافت برنامه</a>
+<a class="btn secondary" href="#features">مشاهده امکانات</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="features">
+<div class="container">
+<div class="section-title">
+<h2>امکانات <span>ژورنال</span></h2>
+<p>ابزارهایی برای ثبت و بررسی منظم فعالیت معاملاتی</p>
+</div>
+<div class="features">
+<div class="feature">
+<div class="icon">▦</div>
+<h3>ثبت معاملات</h3>
+<p>معاملاتت رو ثبت کن و سوابق عملکردت رو در یک محیط منظم نگه دار.</p>
+</div>
+<div class="feature">
+<div class="icon">◈</div>
+<h3>مدیریت استراتژی</h3>
+<p>ستاپ‌ها، فیلترها و دیدگاه‌های معاملاتی خودت رو ثبت و بررسی کن.</p>
+</div>
+<div class="feature">
+<div class="icon">⌁</div>
+<h3>بررسی استاپ‌ها</h3>
+<p>اطلاعات مربوط به استاپ‌ها رو ثبت کن تا بعداً راحت‌تر بررسی‌شون کنی.</p>
+</div>
+<div class="feature">
+<div class="icon">✎</div>
+<h3>یادداشت‌گذاری</h3>
+<p>نکات و تجربه‌های معاملاتی خودت رو در برنامه نگهداری کن.</p>
+</div>
+<div class="feature">
+<div class="icon">◇</div>
+<h3>شخصی‌سازی</h3>
+<p>محیط برنامه رو متناسب با سلیقه خودت تنظیم کن.</p>
+</div>
+<div class="feature">
+<div class="icon">↗</div>
+<h3>پشتیبان‌گیری</h3>
+<p>از اطلاعات ژورنال خروجی تهیه کن تا نسخه پشتیبان داشته باشی.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="preview">
+<div class="container">
+<div class="section-title">
+<h2>محیطی ساده و <span>منظم</span></h2>
+<p>تمرکز روی اطلاعات مهم معاملات، بدون شلوغی اضافه</p>
+</div>
+<div class="preview-box">
+<div class="preview-top">
+<strong>ژورنال ترید امیر</strong>
+<span style="color:#aaa;font-size:12px">داشبورد نمایشی</span>
+</div>
+<div class="preview-grid">
+<div class="stat"><small>معاملات ثبت‌شده</small><b>---</b></div>
+<div class="stat"><small>معاملات موفق</small><b>---</b></div>
+<div class="stat"><small>عملکرد کلی</small><b>---</b></div>
+</div>
+<div class="preview-note">این بخش صرفاً پیش‌نمایش طراحی سایت است و داده واقعی نمایش نمی‌دهد.</div>
+</div>
+</div>
+</section>
+
+<section id="download" class="download">
+<div class="container">
+<div class="download-card">
+<div class="tag">نسخه ویندوز</div>
+<h2>شروع کن با ژورنال ترید امیر</h2>
+<p>برای دریافت آخرین نسخه منتشرشده برنامه، وارد صفحه انتشارهای GitHub شو.</p>
+<a class="btn primary" href="https://github.com/amir00zamanian-maker/trading-journal/releases/latest">دانلود آخرین نسخه</a>
+<a class="btn secondary" href="https://github.com/amir00zamanian-maker/trading-journal">مشاهده مخزن پروژه</a>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="section-title">
+<h2>راهنمای <span>دریافت و نصب</span></h2>
+<p>در چند قدم ساده برنامه رو دریافت کن</p>
+</div>
+<div class="steps">
+<div class="step"><div class="number">۱</div><div><h3>ورود به صفحه دانلود</h3><p>روی دکمه دریافت برنامه بزن و وارد صفحه Releases شو.</p></div></div>
+<div class="step"><div class="number">۲</div><div><h3>انتخاب فایل ویندوز</h3><p>فایل نصب ویندوز را از قسمت Assets انتخاب و دریافت کن.</p></div></div>
+<div class="step"><div class="number">۳</div><div><h3>نصب و اجرا</h3><p>فایل دریافت‌شده را اجرا کن و مراحل نصب را دنبال کن.</p></div></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footer-inner">
+<div>© ژورنال ترید امیر | تمامی حقوق محفوظ است.</div>
+<a href="https://github.com/amir00zamanian-maker/trading-journal">GitHub پروژه</a>
+</div>
+</footer>
+
+</body>
+</html>
+
