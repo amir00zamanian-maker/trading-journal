@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="دانلود آخرین نسخه ژورنال ترید امیر برای ویندوز">
+<meta name="theme-color" content="#080808">
+<link rel="icon" type="image/svg+xml" href="images/amir-trading-journal-emblem.svg">
+<title>دانلود ژورنال ترید امیر</title>
+
+<style>
+:root {
+    --gold: #d6ad60;
+    --bg: #080808;
+    --panel: #141414;
+    --muted: #aaa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: #fff;
+    font-family: Tahoma, Arial, sans-serif;
+    line-height: 1.9;
+}
+
+.container {
+    width: 90%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+header {
+    border-bottom: 1px solid #292929;
+    padding: 18px 0;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav a:not(.logo) {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 15px 35px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: var(--muted);
+}
+
+.versions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    padding: 25px 0 65px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #292929;
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+    position: relative;
+}
+
+.card.latest {
+    border-color: var(--gold);
+}
+
+.badge {
+    display: inline-block;
+    background: #332819;
+    color: var(--gold);
+    padding: 4px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    color: var(--gold);
+    font-size: 27px;
+    margin: 5px 0 15px;
+}
+
+.info {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 7px 0;
+}
+
+.download-btn {
+    display: block;
+    background: var(--gold);
+    color: #111;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 9px;
+    font-weight: bold;
+    margin-top: 23px;
+    transition: 0.2s;
+}
+
+.download-btn:hover {
+    background: #f0cc83;
+    transform: translateY(-2px);
+}
+
+.note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding-bottom: 35px;
+}
+
+footer {
+    border-top: 1px solid #292929;
+    padding: 22px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+footer a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a class="logo" href="index.html">AMIR JOURNAL</a>
+            <a href="index.html">بازگشت به صفحه اصلی</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>دانلود ژورنال ترید امیر</h1>
+        <p>آخرین نسخه برنامه را انتخاب و مستقیماً دانلود کنید.</p>
+    </section>
+
+    <section class="versions">
+
+        <div class="card latest">
+            <span class="badge">آخرین نسخه</span>
+            <h2>Version 4.0.6</h2>
+            <p class="info">سیستم عامل: Windows</p>
+            <p class="info">فرمت فایل: EXE</p>
+            <a class="download-btn"
+               href="https://github.com/amir00zamanian-maker/trading-journal/releases/download/v4.0.6/AmirTradingJournal-Setup-4.0.6.exe">
+                دانلود نسخه 4.0.6
+            </a>
+        </div>
+
+        <div class="card">
+            <span class="badge">نسخه قبلی</span>
+            <h2>Version 4.0.5</h2>
+            <p class="info">سیستم عامل: Windows</p>
+            <p class="info">فرمت فایل: EXE</p>
+            <a class="download-btn"
+               href="https://github.com/amir00zamanian-maker/trading-journal/releases/download/v4.0.5/AmirTradingJournal-Setup-4.0.5.exe">
+                دانلود نسخه 4.0.5
+            </a>
+        </div>
+
+    </section>
+
+    <p class="note">
+        دانلودها مستقیماً از مخزن رسمی GitHub پروژه انجام می‌شوند.
+    </p>
+
+</main>
+
+<footer>
+    <div class="container footer-inner">
+        <div>© ژورنال ترید امیر | تمامی حقوق محفوظ است.</div>
+        <a href="https://github.com/amir00zamanian-maker/trading-journal">
+            GitHub پروژه
+        </a>
+    </div>
+</footer>
+
+</body>
+</html>
