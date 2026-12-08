@@ -400,6 +400,171 @@ nav{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0;gap:10px}
 }
 </style>
 
+<style>
+#comments-section {
+  direction: rtl;
+  text-align: right;
+  max-width: 1100px;
+  margin: 70px auto;
+  padding: 30px 20px;
+  color: #f5f5f5;
+}
+#comments-section * { box-sizing: border-box; }
+
+#comments-section .comments-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+#comments-section .comments-heading h2 {
+  color: #d6ad55;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+#comments-section .comments-stats {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 20px 0 30px;
+}
+#comments-section .stat-box {
+  background: #171717;
+  border: 1px solid #393027;
+  border-radius: 12px;
+  padding: 15px 25px;
+  text-align: center;
+  min-width: 150px;
+}
+#comments-section .stat-box strong {
+  display: block;
+  color: #d6ad55;
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+#comments-section .comment-panel,
+#comments-section .comment-item {
+  background: #151515;
+  border: 1px solid #393027;
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+#comments-section label {
+  display: block;
+  margin: 15px 0 8px;
+}
+#comments-section input,
+#comments-section select,
+#comments-section textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #454545;
+  border-radius: 9px;
+  background: #202020;
+  color: white;
+  font: inherit;
+}
+#comments-section textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+#comments-section .rating-options {
+  display: flex;
+  direction: ltr;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 12px 0;
+}
+#comments-section .rating-options label {
+  display: inline-block;
+  cursor: pointer;
+  font-size: 30px;
+  color: #777;
+  margin: 0;
+}
+#comments-section .rating-options input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+}
+#comments-section .rating-options label:has(input:checked),
+#comments-section .rating-options label:has(input:checked) ~ label {
+  color: #e6b84d;
+}
+#comments-section .feeling-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#comments-section .feeling-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #202020;
+  border: 1px solid #454545;
+  padding: 10px 13px;
+  border-radius: 9px;
+  cursor: pointer;
+  margin: 0;
+}
+#comments-section .feeling-options input {
+  width: auto;
+}
+#comments-section .privacy-note {
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 8px;
+}
+#comments-section .optional-note {
+  color: #aaa;
+  font-size: 12px;
+  margin: 5px 0;
+}
+#comments-section .submit-comment {
+  background: #d6ad55;
+  color: #111;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 25px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+#comments-section .submit-comment:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+#comments-section .comment-item {
+  padding: 18px;
+  margin-top: 13px;
+}
+#comments-section .comment-meta {
+  color: #d6ad55;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+#comments-section .comment-name {
+  color: #fff;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+#comments-section .comment-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.9;
+}
+#comments-section .comments-message {
+  color: #aaa;
+  text-align: center;
+  padding: 20px;
+}
+@media(max-width:600px) {
+  #comments-section { padding: 20px 12px; }
+  #comments-section .comment-panel { padding: 17px; }
+}
+</style>
+
 <section id="comments-section">
   <div class="comments-heading">
     <h2>نظرات کاربران</h2>
@@ -421,6 +586,12 @@ nav{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0;gap:10px}
     <h3>ثبت نظر جدید</h3>
 
     <form id="comment-form">
+      <label for="comment-name">نام و نام خانوادگی</label>
+      <input id="comment-name" type="text"
+        minlength="2" maxlength="60" required
+        autocomplete="name"
+        placeholder="نام خود را وارد کنید">
+
       <label>امتیاز شما</label>
       <div class="rating-options">
         <label><input type="radio" name="comment-rating" value="5" required>★</label>
@@ -438,30 +609,34 @@ nav{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0;gap:10px}
         <label><input type="radio" name="comment-feeling" value="no_opinion"> 🤷 نظری ندارم</label>
       </div>
 
-      <label for="comment-body">توضیحات و نظر شما</label>
-      <textarea id="comment-body" maxlength="2000" required
-        placeholder="نظرت درباره برنامه رو بنویس..."></textarea>
+      <label for="comment-body">توضیحات شما</label>
+      <p class="optional-note">نوشتن توضیحات اختیاری است.</p>
+      <textarea id="comment-body" maxlength="2000"
+        placeholder="اگر توضیحی دارید اینجا بنویسید..."></textarea>
 
-      <label for="comment-contact-type">راه ارتباطی (اختیاری)</label>
-      <select id="comment-contact-type">
-        <option value="">بدون راه ارتباطی</option>
+      <label for="comment-contact-type">راه ارتباطی</label>
+      <select id="comment-contact-type" required>
+        <option value="">یکی را انتخاب کنید</option>
         <option value="email">ایمیل</option>
         <option value="phone">شماره تلفن</option>
       </select>
 
       <div id="comment-contact-wrapper" hidden>
-        <label for="comment-contact-value" id="comment-contact-label">اطلاعات تماس</label>
+        <label for="comment-contact-value" id="comment-contact-label">
+          اطلاعات تماس
+        </label>
         <input id="comment-contact-value" type="text"
           maxlength="254" placeholder="اطلاعات تماس را وارد کنید">
       </div>
 
       <p class="privacy-note">
-        اطلاعات تماس شما در سایت نمایش داده نمی‌شود و فقط در پایگاه داده خصوصی ذخیره می‌شود.
+        شماره تلفن یا ایمیل شما در سایت نمایش داده نمی‌شود.
       </p>
 
       <button class="submit-comment" id="comment-submit" type="submit">
         ثبت نظر
       </button>
+
       <p id="comment-form-message" class="comments-message" aria-live="polite"></p>
     </form>
   </div>
@@ -477,7 +652,7 @@ nav{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0;gap:10px}
 <script>
 (() => {
   const SUPABASE_URL = "https://xpiqxteaytrlisxwloqp.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_-fxDABrpeKotCqXS_oMVGw_ZBdGhp5_";
+  const SUPABASE_KEY = "sb_publishable_-fxDABrpeKotCqXS_oMV5_";
 
   const headers = {
     "apikey": SUPABASE_KEY,
@@ -508,22 +683,26 @@ nav{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0;gap:10px}
     contactWrapper.hidden = !type;
     contactValue.required = !!type;
     contactValue.value = "";
+
     contactValue.type = type === "email" ? "email" : "tel";
-    contactLabel.textContent = type === "email" ? "آدرس ایمیل" : "شماره تلفن";
-    contactValue.placeholder = type === "email"
-      ? "example@email.com"
-      : "شماره تلفن";
+    contactLabel.textContent =
+      type === "email" ? "آدرس ایمیل" : "شماره تلفن";
+
+    contactValue.placeholder =
+      type === "email" ? "example@email.com" : "شماره تلفن";
   });
 
   async function loadComments() {
     try {
       const response = await fetch(
         SUPABASE_URL +
-        "/rest/v1/public_comments?select=id,created_at,rating,feeling,body&order=created_at.desc",
+        "/rest/v1/public_comments?select=id,created_at,display_name,rating,feeling,body&order=created_at.desc",
         { headers }
       );
 
-      if (!response.ok) throw new Error("خطا در دریافت نظرات");
+      if (!response.ok) {
+        throw new Error("خطا در دریافت نظرات");
+      }
 
       const comments = await response.json();
 
@@ -551,6 +730,10 @@ nav{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0;gap:10px}
         const card = document.createElement("article");
         card.className = "comment-item";
 
+        const name = document.createElement("div");
+        name.className = "comment-name";
+        name.textContent = item.display_name || "کاربر";
+
         const meta = document.createElement("div");
         meta.className = "comment-meta";
 
@@ -562,18 +745,24 @@ nav{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0;gap:10px}
         meta.textContent =
           "★".repeat(Number(item.rating)) +
           "☆".repeat(5 - Number(item.rating)) +
-          "  |  " + (feelingNames[item.feeling] || "") +
-          "  |  " + dateText;
+          " | " + (feelingNames[item.feeling] || "") +
+          " | " + dateText;
 
-        const body = document.createElement("div");
-        body.className = "comment-body";
-        body.textContent = item.body;
+        card.append(name, meta);
 
-        card.append(meta, body);
+        if (item.body && item.body.trim()) {
+          const body = document.createElement("div");
+          body.className = "comment-body";
+          body.textContent = item.body;
+          card.appendChild(body);
+        }
+
         list.appendChild(card);
       });
+
     } catch (error) {
-      list.textContent = "دریافت نظرات با مشکل مواجه شد. لطفاً صفحه را دوباره بارگذاری کنید.";
+      list.textContent =
+        "دریافت نظرات با مشکل مواجه شد. لطفاً صفحه را دوباره بارگذاری کنید.";
       console.error(error);
     }
   }
@@ -582,19 +771,29 @@ nav{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0;gap:10px}
     event.preventDefault();
     message.textContent = "";
 
-    const rating = form.querySelector('input[name="comment-rating"]:checked');
-    const feeling = form.querySelector('input[name="comment-feeling"]:checked');
+    const name = document.getElementById("comment-name").value.trim();
+    const rating = form.querySelector(
+      'input[name="comment-rating"]:checked'
+    );
+    const feeling = form.querySelector(
+      'input[name="comment-feeling"]:checked'
+    );
     const body = document.getElementById("comment-body").value.trim();
     const type = contactType.value;
     const contact = contactValue.value.trim();
 
-    if (!rating || !feeling || !body) {
-      message.textContent = "لطفاً امتیاز، حس خود و متن نظر را وارد کنید.";
+    if (name.length < 2 || name.length > 60) {
+      message.textContent = "لطفاً نام معتبر وارد کنید.";
       return;
     }
 
-    if (type && !contact) {
-      message.textContent = "لطفاً اطلاعات تماس را وارد کنید.";
+    if (!rating || !feeling) {
+      message.textContent = "لطفاً امتیاز و حس خود را انتخاب کنید.";
+      return;
+    }
+
+    if (!type || !contact) {
+      message.textContent = "لطفاً ایمیل یا شماره تلفن خود را وارد کنید.";
       return;
     }
 
@@ -603,29 +802,36 @@ nav{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0;gap:10px}
       return;
     }
 
-    if (type === "phone" && !/^[+0-9۰-۹٠-٩\s()-]{5,30}$/.test(contact)) {
+    if (
+      type === "phone" &&
+      !/^[+0-9۰-۹٠-٩\s()-]{5,30}$/.test(contact)
+    ) {
       message.textContent = "لطفاً شماره تلفن معتبر وارد کنید.";
       return;
     }
 
     submit.disabled = true;
     submit.textContent = "در حال ثبت...";
-    
+
     try {
-      const response = await fetch(SUPABASE_URL + "/rest/v1/comments", {
-        method: "POST",
-        headers: {
-          ...headers,
-          "Prefer": "return=minimal"
-        },
-        body: JSON.stringify({
-          rating: Number(rating.value),
-          feeling: feeling.value,
-          body,
-          contact_type: type || null,
-          contact_value: type ? contact : null
-        })
-      });
+      const response = await fetch(
+        SUPABASE_URL + "/rest/v1/comments",
+        {
+          method: "POST",
+          headers: {
+            ...headers,
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify({
+            display_name: name,
+            rating: Number(rating.value),
+            feeling: feeling.value,
+            body: body || null,
+            contact_type: type,
+            contact_value: contact
+          })
+        }
+      );
 
       if (!response.ok) {
         const errorText = await response.text();
@@ -636,12 +842,17 @@ nav{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0;gap:10px}
       form.reset();
       contactWrapper.hidden = true;
       contactValue.required = false;
-      message.textContent = "نظر شما با موفقیت ثبت شد. ممنون از همراهی شما!";
+
+      message.textContent =
+        "نظر شما با موفقیت ثبت شد. ممنون از همراهی شما!";
+
       await loadComments();
 
     } catch (error) {
-      message.textContent = "ثبت نظر با مشکل مواجه شد. لطفاً دوباره تلاش کنید.";
+      message.textContent =
+        "ثبت نظر با مشکل مواجه شد. لطفاً دوباره تلاش کنید.";
       console.error(error);
+
     } finally {
       submit.disabled = false;
       submit.textContent = "ثبت نظر";
